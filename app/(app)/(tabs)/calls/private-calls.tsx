@@ -292,6 +292,13 @@ const PrivateCallsScreen = () => {
     const next = !acceptsPrivateCalls;
     const trimmed = pricePerMinute.trim();
     const price = trimmed === '' ? undefined : Number(trimmed);
+    // Turning ON a paid 1:1 call with no rate makes no sense, so the price
+    // is required (and must be a positive number) whenever calls end up ON.
+    // Turning OFF doesn't need a rate, but a non-empty value must still be valid.
+    if (next && price === undefined) {
+      showToast('Enter a price per minute to turn private calls on.', 'error');
+      return;
+    }
     if (price !== undefined && (!Number.isFinite(price) || price <= 0)) {
       showToast('Enter a price per minute greater than 0.', 'error');
       return;

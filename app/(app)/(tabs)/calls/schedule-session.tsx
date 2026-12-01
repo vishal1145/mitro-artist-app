@@ -6,6 +6,7 @@ import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react
 import { PageHeader, Screen } from '@components/shared';
 import { GradientButton, LucideIcon, Text, type LucideIconName } from '@components/ui';
 import { groupCallApi } from '@services/api/groupCallApi';
+import { profileApi } from '@services/api/profileApi';
 import { activeGroupCallStore } from '@services/groupCall/activeGroupCall';
 import { colors, fontFamily, gradientDirection, gradients, layout, radius, size, spacing, typography } from '@theme';
 import { showToast } from '@utils/toast';
@@ -71,7 +72,7 @@ const ScheduleSessionScreen = () => {
   const [scheduledTime, setScheduledTime] = useState('');
   const [duration, setDuration] = useState('30');
   const [seats, setSeats] = useState('5');
-  const [coinPrice, setCoinPrice] = useState('8');
+  const [coinPrice, setCoinPrice] = useState('0');
   const [highlightedPrice, setHighlightedPrice] = useState('');
   const [refundThreshold, setRefundThreshold] = useState('');
   const [mode, setMode] = useState<'video' | 'audio'>('video');
@@ -103,6 +104,27 @@ const ScheduleSessionScreen = () => {
       cancelled = true;
     };
   }, [router]);
+
+  /*
+   * Pre-fill the coin price from the artist's saved Group Show Price
+   * (Profile & Rates) so they don't have to re-enter it every session —
+   * mirrors the web's CreatorScheduleSessionScreen. Still fully editable,
+   * and only applied if they haven't already typed something else while
+   * this was loading (price still at its '0' default).
+   */
+  useEffect(() => {
+    let cancelled = false;
+    profileApi.getProfile().then((r) => {
+      if (cancelled || !r.success) return;
+      const groupRate = r.data.groupShowTokenPerMinute;
+      if (typeof groupRate === 'number' && groupRate > 0) {
+        setCoinPrice((prev) => (prev === '0' ? String(groupRate) : prev));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // The date is locked to today — artists can only pick a time, so there is no
   // separate date state, just a time-of-day today's date gets stitched onto.
