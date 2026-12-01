@@ -2,7 +2,7 @@
   "expo": {
     "name": "Mitro Artist",
     "slug": "mitro-artist",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "sdkVersion": "54.0.0",
     "orientation": "portrait",
     "scheme": "mitroartist",
@@ -26,6 +26,8 @@
       },
       "googleServicesFile": "./GoogleService-Info.plist",
       "infoPlist": {
+        "NSCameraUsageDescription": "Mitro needs camera access for video calls and live broadcasts.",
+        "NSMicrophoneUsageDescription": "Mitro needs microphone access for calls and live broadcasts.",
         "UIBackgroundModes": [
           "remote-notification"
         ]
@@ -38,7 +40,7 @@
         "foregroundImage": "./src/static/images/icon-adaptive.png",
         "backgroundColor": "#040707"
       },
-      "softwareKeyboardLayoutMode": "pan",
+      "softwareKeyboardLayoutMode": "resize",
       "permissions": [
         "POST_NOTIFICATIONS",
         "USE_FULL_SCREEN_INTENT"
@@ -62,6 +64,7 @@
       ],
       "./plugins/withNotificationColorMergeFix",
       "./plugins/withIncomingCallNotification",
+      "./plugins/withNoAutofillHighlight",
       [
         "expo-image-picker",
         {

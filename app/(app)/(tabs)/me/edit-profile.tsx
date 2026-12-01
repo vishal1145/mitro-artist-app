@@ -1421,7 +1421,7 @@ const EditProfileScreen = () => {
                   <Text style={styles.previewBadgeText}>Fans see this</Text>
                 </View>
                 {avatarUrl ? (
-                  <Image source={{ uri: avatarUrl }} style={styles.previewCoverImg} contentFit="cover" />
+                  <PreviewCover uri={avatarUrl} />
                 ) : (
                   <View style={styles.previewCoverPlaceholder}>
                     <LucideIcon name="mic" size={26} color={C.pink} />
@@ -1575,6 +1575,22 @@ const EditProfileScreen = () => {
   );
 };
 
+/** Public preview photo in its own shape - the whole picture, no crop, no empty bands. */
+const PreviewCover = ({ uri }: { uri: string }) => {
+  const [ratio, setRatio] = useState<number | null>(null);
+  return (
+    <Image
+      source={{ uri }}
+      style={[styles.previewCoverImg, ratio ? { aspectRatio: ratio } : null]}
+      contentFit="cover"
+      onLoad={(e) => {
+        const { width, height } = e.source;
+        if (width > 0 && height > 0) setRatio(Math.min(2, Math.max(0.5, width / height)));
+      }}
+    />
+  );
+};
+
 const styles = StyleSheet.create({
   root: {
     flex: 1,
@@ -1624,7 +1640,7 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingVertical: 20,
     paddingHorizontal: 16,
-    borderRadius: 24,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: C.border,
     marginBottom: 16,
@@ -1713,7 +1729,7 @@ const styles = StyleSheet.create({
     backgroundColor: C.surface,
     borderWidth: 1,
     borderColor: C.border,
-    borderRadius: 24,
+    borderRadius: 8,
     marginBottom: 16,
   },
   h2: {
@@ -1730,7 +1746,7 @@ const styles = StyleSheet.create({
     gap: 11,
     paddingVertical: 13,
     paddingHorizontal: 15,
-    borderRadius: 12,
+    borderRadius: 8,
     borderWidth: 1,
     borderLeftWidth: 3,
     marginBottom: 14,
@@ -1774,7 +1790,7 @@ const styles = StyleSheet.create({
     backgroundColor: C.surfaceStrong,
     borderWidth: 1,
     borderColor: C.border,
-    borderRadius: 10,
+    borderRadius: 8,
   },
   fieldInputTop: {
     alignItems: 'flex-start',
@@ -1865,7 +1881,7 @@ const styles = StyleSheet.create({
     backgroundColor: C.surfaceStrong,
     borderWidth: 1,
     borderColor: C.border,
-    borderRadius: 10,
+    borderRadius: 8,
   },
   btnFileText: {
     color: C.text,
@@ -1885,7 +1901,7 @@ const styles = StyleSheet.create({
     backgroundColor: C.surfaceStrong,
     borderWidth: 1,
     borderColor: C.border,
-    borderRadius: 12,
+    borderRadius: 8,
   },
   btnGhostSmText: {
     color: C.muted,
@@ -1893,7 +1909,7 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.semibold,
   },
   btnPrimarySm: {
-    borderRadius: 12,
+    borderRadius: 8,
     overflow: 'hidden',
   },
   btnPrimarySmFill: {
@@ -2016,7 +2032,7 @@ const styles = StyleSheet.create({
     backgroundColor: C.surfaceStrong,
     borderWidth: 1,
     borderColor: C.border,
-    borderRadius: 12,
+    borderRadius: 8,
   },
   btnGhostText: {
     color: C.muted,
@@ -2025,7 +2041,7 @@ const styles = StyleSheet.create({
     lineHeight: lineHeight.small,
   },
   btnPrimary: {
-    borderRadius: 12,
+    borderRadius: 8,
     overflow: 'hidden',
   },
   btnPrimaryFill: {
@@ -2097,7 +2113,7 @@ const styles = StyleSheet.create({
   },
   addBtn: {
     backgroundColor: C.pink,
-    borderRadius: 10,
+    borderRadius: 8,
     paddingHorizontal: 14,
     height: 44,
     justifyContent: 'center',
@@ -2179,7 +2195,6 @@ const styles = StyleSheet.create({
   previewMedia: {
     // 3:4 card, same ratio fans see on the user app's artist card.
     width: 160,
-    aspectRatio: 3 / 4,
     alignSelf: 'center',
     borderRadius: 14,
     overflow: 'hidden',
@@ -2192,9 +2207,11 @@ const styles = StyleSheet.create({
   },
   previewCoverImg: {
     width: '100%',
-    height: '100%',
+    aspectRatio: 3 / 4,
   },
   previewCoverPlaceholder: {
+    width: '100%',
+    aspectRatio: 3 / 4,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -2318,7 +2335,7 @@ const styles = StyleSheet.create({
   previewStatBox: {
     flex: 1,
     backgroundColor: 'rgba(255,255,255,0.04)',
-    borderRadius: 10,
+    borderRadius: 8,
     padding: 10,
     alignItems: 'center',
     borderWidth: 1,
