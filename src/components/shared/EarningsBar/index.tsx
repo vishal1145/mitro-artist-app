@@ -46,8 +46,7 @@ const EarningsBarComponent = ({
     <View style={styles.row}>
       {brand ? (
         <View style={styles.brand}>
-          <LogoBadge variant="wave" size={38} />
-          <Text style={styles.brandName}>Mitro</Text>
+          <LogoBadge variant="wave" size={34} />
         </View>
       ) : (
         <Pressable

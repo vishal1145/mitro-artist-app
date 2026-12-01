@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { memo, useMemo } from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
 
-import logo from '@static/images/mitro-logo.jpeg';
+import logo from '@static/images/logo-full.png';
 import { colors, radius } from '@theme';
 import { rf, wp } from '@utils/responsive';
 
@@ -27,7 +27,6 @@ const LogoBadgeComponent = ({
   variant = 'wave',
   icon = 'volume-2',
   size = wp(16.7),
-  bare = false,
 }: LogoBadgeProps) => {
   const sizeStyle = useMemo<ViewStyle>(
     () => ({ width: size, height: size, borderRadius: size * 0.25 }),
@@ -48,13 +47,13 @@ const LogoBadgeComponent = ({
 
   return (
     <View
-      style={[styles.tile, sizeStyle, bare ? styles.bare : null]}
+      style={[{ width: size * 1.951, height: size, alignItems: 'center', justifyContent: 'center' }]}
       accessibilityRole="image"
       accessibilityLabel="Mitro"
     >
       <Image
         source={logo}
-        style={styles.image}
+        style={{ width: size * 1.951, height: size }}
         contentFit="contain"
         transition={150}
       />

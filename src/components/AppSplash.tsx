@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { ActivityIndicator, Image, StyleSheet, View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 
-import { colors, spacing } from '@theme';
+import { colors } from '@theme';
 
 /**
  * Branded splash shown while the app bootstraps (auth + stores hydrate,
@@ -36,12 +36,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  // Same 288dp box and artwork as the native Android 12 splash icon, centred
+  // the same way, so the hand-off from native splash has no jump.
   logo: {
-    width: 96,
-    height: 96,
-    marginBottom: spacing.xl,
+    width: 288,
+    height: 288,
   },
   spinner: {
-    marginTop: spacing.sm,
+    position: 'absolute',
+    bottom: 96,
   },
 });

@@ -36,7 +36,7 @@
       "backgroundColor": "#05040B",
       "adaptiveIcon": {
         "foregroundImage": "./src/static/images/icon-adaptive.png",
-        "backgroundColor": "#FFFFFF"
+        "backgroundColor": "#040707"
       },
       "softwareKeyboardLayoutMode": "pan",
       "permissions": [
