@@ -80,7 +80,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: spacing.sm,
-    backgroundColor: colors.card,
+    // Opaque base so the toast never lets the screen bleed through
+    // (colors.card is translucent — rgba .72 — which read as transparent).
+    backgroundColor: colors.backgroundAlt,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.card,
