@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { memo, useMemo } from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
 
-import logo from '@static/images/icon-adaptive.png';
+import logo from '@static/images/logo-m.png';
 import { colors, radius } from '@theme';
 import { rf, wp } from '@utils/responsive';
 
