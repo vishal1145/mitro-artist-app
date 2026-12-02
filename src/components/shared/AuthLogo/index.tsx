@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import logo from '@static/images/icon-adaptive.png';
+import logo from '@static/images/logo-stacked.png';
 
 export interface AuthLogoProps {
   /** Kept for API compatibility; the auth logo is a fixed size in both apps. */
@@ -10,8 +10,8 @@ export interface AuthLogoProps {
 }
 
 /**
- * Auth-screen brand logo: the Mitro M mark only (no wordmark), same artwork
- * as the app icon / splash. Square 120x120, centred.
+ * Auth-screen brand logo: the stacked Mitro logo (same artwork as the splash).
+ * Fixed 87x150 so it matches the user app's AuthPage logo exactly.
  */
 const AuthLogoComponent = (_props: AuthLogoProps) => (
   <View style={styles.wrap} accessibilityRole="image" accessibilityLabel="Mitro">
@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   image: {
-    width: 120,
-    height: 120,
+    width: 87,
+    height: 150,
   },
 });
