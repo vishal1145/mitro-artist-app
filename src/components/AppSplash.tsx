@@ -20,7 +20,7 @@ export function AppSplash() {
   return (
     <View style={styles.container} onLayout={onLayout}>
       <Image
-        source={require('../static/images/splash-logo.png')}
+        source={require('../static/images/icon-adaptive.png')}
         style={styles.logo}
         resizeMode="contain"
       />

@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { memo, useMemo } from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
 
-import logo from '@static/images/logo-full.png';
+import logo from '@static/images/icon-adaptive.png';
 import { colors, radius } from '@theme';
 import { rf, wp } from '@utils/responsive';
 
@@ -20,8 +20,8 @@ export interface LogoBadgeProps {
 /**
  * Brand logo badge.
  *
- * The source artwork is a JPEG with a white background (no transparency), so
- * it sits on a light tile rather than directly on the dark app surface.
+ * 'wave' renders the Mitro M mark only (no wordmark) — a square, transparent
+ * PNG that sits directly on the dark app surface, no tile needed.
  */
 const LogoBadgeComponent = ({
   variant = 'wave',
@@ -47,13 +47,13 @@ const LogoBadgeComponent = ({
 
   return (
     <View
-      style={[{ width: size * 1.951, height: size, alignItems: 'center', justifyContent: 'center' }]}
+      style={[{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }]}
       accessibilityRole="image"
       accessibilityLabel="Mitro"
     >
       <Image
         source={logo}
-        style={{ width: size * 1.951, height: size }}
+        style={{ width: size, height: size }}
         contentFit="contain"
         transition={150}
       />
